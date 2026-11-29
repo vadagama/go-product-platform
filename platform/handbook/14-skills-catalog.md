@@ -146,3 +146,5 @@ Bootstrap и внешние CLI устанавливаются на машину
 ---
 
 Навигация: [← 13. Развёртывание](13-deployment-operations.md) · [Оглавление](README.md) · [15. ADE →](15-ade-platform.md)
+
+Для React web/webview доступна [дизайн-система Small на shadcn/ui и Base UI](../references/prototyping-installation.md#опция-small-ui). Выбор хранится в `engineering.yaml → ui.design_system`: `small` включает профиль, `null` или отсутствие поля сохраняет обычную настройку.

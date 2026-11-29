@@ -1,0 +1,29 @@
+import type { Meta, StoryObj } from '@storybook/react'
+import { Button } from '@/components/ui/button'
+
+const meta = {
+  title: 'Foundations/Тема Small',
+  component: Button,
+} satisfies Meta<typeof Button>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Actions: Story = {
+  render: () => (
+    <section aria-label="Действия" className="flex flex-wrap gap-4 bg-background p-4 text-foreground">
+      <Button>Сохранить</Button>
+      <Button variant="outline">Отмена</Button>
+      <Button disabled>Сохранение недоступно</Button>
+    </section>
+  ),
+}
+
+export const Surfaces: Story = {
+  render: () => (
+    <section aria-label="Поверхности" className="grid gap-4 bg-background p-4 text-foreground">
+      <div className="rounded-lg border bg-card p-4 text-card-foreground">Карточка поставщика</div>
+      <div className="rounded-lg bg-muted p-4 text-muted-foreground">Обновлено сегодня</div>
+    </section>
+  ),
+}

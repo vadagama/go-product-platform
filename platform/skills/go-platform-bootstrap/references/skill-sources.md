@@ -196,6 +196,7 @@ Android SDK/Gradle и другими фактически выбранными �
 | Роль | Источник | Выбор |
 |---|---|---|
 | UI Designer | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `ui-ux-pro-max`; дополнительное исследование/дизайн по необходимости, с разделением ролей с Impeccable |
+| Small UI | [Навык платформы](../../small-ui/SKILL.md) | При выбранной системе Small в режимах skills/both; ревизия совпадает с платформой |
 | UI kit | https://github.com/shadcn-ui/ui | `shadcn`; для React/shadcn, не дублировать навык профиля |
 | UI Reviewer | https://github.com/jakubkrehel/skills | `better-interface` как дополнительный обзор при необходимости; основной дизайн-review — отдельный проход Impeccable; профильные better-* по необходимости, с их зависимостями |
 | Web review | https://github.com/vercel-labs/agent-skills | `web-design-guidelines`; для web/webview |

@@ -15,6 +15,7 @@ policy:
 ui:
   mode: "none" # skills | canvas | none | both; legacy prototype -> skills
   docs_path: "docs/ui"
+  design_system: null # small — явный выбор для React web/webview; отсутствие поля также выключает профиль
   kit: null
   target:
     path: null # фактическое приложение: web/, frontend/ и т.п.
