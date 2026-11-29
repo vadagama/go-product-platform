@@ -440,3 +440,5 @@ codebase-memory-mcp включайте всегда; для Orca предлож�
 проверки (см. [SKILL.md](../SKILL.md) и примеры итоговых файлов
 [agents-md-example.md](agents-md-example.md),
 [claude-md-example.md](claude-md-example.md)).
+
+Для React web/webview спросить: «Оставляем дизайн-систему проекта или применяем дизайн-систему Small на shadcn/ui?» По умолчанию сохранить текущий выбор. При выборе Small уточнить доступные источники токенов и визуальных эталонов.

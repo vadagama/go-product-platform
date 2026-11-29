@@ -198,3 +198,7 @@ Codex, Claude Code, OpenCode, Orca, Zed. Опции и множественны�
 ## Анализ самой платформы
 
 Индекс охватывает исходники платформы и корневые документы. Команды индексации и проверки описаны в [MANUAL.md](MANUAL.md).
+
+Для целевого UI платформа задаёт версионирование общей дизайн-системы, поиск компонентов в Storybook и блокирующие проверки в CI. [Контракт дизайн-системы](platform/handbook/03-platforms-ui.md#ui-pipeline).
+
+Для React web/webview доступна [дизайн-система Small на shadcn/ui и Base UI](platform/references/prototyping-installation.md#опция-small-ui). Выбор хранится в `engineering.yaml → ui.design_system`: `small` включает профиль, `null` или отсутствие поля сохраняет обычную настройку.

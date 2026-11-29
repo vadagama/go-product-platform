@@ -300,7 +300,7 @@ Protobuf — первоисточник API, миграции и схема — 
 
 ### UI/UX и прототипы
 
-`docs/ui/DESIGN.md` задаёт общую дизайн-систему. Для UI-фичи каталог совпадает
+`docs/ui/DESIGN.md` фиксирует версию общей дизайн-системы, ссылки на токены и Storybook, продуктовые решения и утверждённые исключения. Для UI-фичи каталог совпадает
 с инженерной SPEC: `docs/ui/SPEC-0001-bootstrap/` содержит vision.md (видение),
 components.md (компоненты), screens.md (экраны и сценарии). Это дополнение к шести
 инженерным документам, без отдельного backlog и отдельной нумерации SPEC.
@@ -435,3 +435,5 @@ required check. Проверка формата не означает приём
 ---
 
 Навигация: [← 19. SDD для агентов](19-agent-sdd.md) · [Оглавление](README.md)
+
+Для React web/webview доступна [дизайн-система Small на shadcn/ui и Base UI](../references/prototyping-installation.md#опция-small-ui). Выбор хранится в `engineering.yaml → ui.design_system`: `small` включает профиль, `null` или отсутствие поля сохраняет обычную настройку.
