@@ -42,3 +42,7 @@ related: ["../README.md", "../handbook/20-artifact-contract.md"]
 миграцию готового продукта. Схема и правила заполнения —
 [контракт модернизации](../skills/go-product-modernization/references/profile.md).
 Он не создаётся автоматически при обычной настройке продукта (null в шаблоне).
+
+## Шаблоны фичи
+
+Скопируйте [шесть документов SPEC](specs/) в docs/specs/SPEC-NNNN-name/ при начале фичи. Подставьте номер SPEC во все ID, укажите ответственных и заполните содержание по [главе 20](../handbook/20-artifact-contract.md).
