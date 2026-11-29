@@ -1,9 +1,8 @@
 # Инженерный профиль продукта (глава 20 руководства): единственное место
 # фиксации состава набора — навыков, агентов и референсов с источниками и
-# ревизиями проектных копий. Ведёт агент при каждой установке или обновлении;
+# ожидаемыми ревизиями. Ведёт агент при каждой установке или обновлении;
 # изменения согласуются в чате. Для не-Git источника фиксируйте версию или
-# дату снимка с контрольной суммой; ревизии описывают проектные копии и не
-# меняются от глобального обновления. Версии CLI codebase-memory-mcp и Orca — в MANUAL.md.
+# дату снимка с контрольной суммой; при проверке сравнивайте ожидание с фактической установкой. Версии CLI codebase-memory-mcp и Orca — в MANUAL.md.
 schema_version: "1.2"
 platform:
   source: "go-product-platform"
@@ -12,6 +11,11 @@ profile: "<go-api | web | desktop | mobile-native | ai | custom>"
 policy:
   file: "docs/agent-policy.md"
 # В старом профиле отсутствие блоков означает «не настроено», а не готовность.
+deployment:
+  local_runtime: null # orbstack | docker | none
+  target: null # vm-compose | kubernetes | none
+  delivery: null # kubectl | helm | gitops для Kubernetes
+
 ui:
   mode: "none" # skills | canvas | none | both; legacy prototype -> skills
   docs_path: "docs/ui"
@@ -62,9 +66,9 @@ skills:
   - name: "go-platform-bootstrap"
     source: "<репозиторий платформы>"
     revision: "<SHA>"
-    paths: [".agents/skills/go-platform-bootstrap/", ".claude/skills/go-platform-bootstrap/"]
+    scope: "global" # project для собственного навыка с относительными paths
     purpose: "настройка платформы"
     status: "current"
   # Добавляйте записи по факту установки: базовые навыки, процесс,
-  # профильные дополнения, Orca, canvas и другие согласованные навыки.
+  # дополнения с конкретной задачей продукта в purpose, Orca, canvas и другие согласованные навыки.
   # Удалённые навыки убирайте; решение фиксируйте в комментарии коммита.

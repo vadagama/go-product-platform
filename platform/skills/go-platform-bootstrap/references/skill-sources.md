@@ -28,7 +28,7 @@ flowchart LR
     B --> D["~/.claude/skills/"]
 ```
 
-Копирование согласованного набора в продукт (`.agents/` и `.claude/`) и фиксация
+Подключение набора по имени и фиксация
 ревизий в engineering.yaml — [SKILL.md](../SKILL.md#инициализация-репозитория-продукта); полный
 жизненный цикл набора —
 [skills-installation.md](../../../references/skills-installation.md).
@@ -60,7 +60,7 @@ flowchart LR
 ## Локальные навыки
 
 Установлены глобально в `~/.agents/skills/` и `~/.claude/skills/` вне
-публичных источников; при настройке продукта копируются в проект напрямую.
+публичных источников; выбранный для конкретной задачи продукта навык можно подключить по имени после согласования.
 При появлении публичного источника навык переносится в таблицу выше.
 
 | Навык | Назначение |
@@ -77,13 +77,13 @@ flowchart LR
 всего продукта. Подтверждение понимания требований предшествует выбору итогового
 стека; установка выполняется после согласования конкретного плана настройки.
 
-Составы профилей правятся прямо в этом документе (таблица ниже) — это данные.
+Общие навыки из каталога go-product-platform подключайте по имени, источнику и ожидаемой ревизии в engineering.yaml. Проверяйте обнаружение глобального навыка выбранной ADE. В Git продукта храните только собственные навыки, настройки, правила и документацию. Для каждого дополнения укажите задачу продукта.
 
-| Профиль | Состав навыков (общая основа + дополнения) |
+| Профиль | Обязательная база и кандидаты по задачам продукта |
 |---|---|
 | go-api | [база](../SKILL.md#проектный-набор-агентных-материалов) + golang-design-patterns, golang-database, golang-testing, golang-security, go-architecture-review, protobuf, systematic-debugging |
-| web | база + golang-design-patterns, golang-database, golang-testing, protobuf, shadcn, react-best-practices, playwright-cli, systematic-debugging |
-| desktop | база + golang-design-patterns, golang-testing, protobuf, wails, shadcn, playwright-cli, systematic-debugging |
+| web | база + golang-design-patterns, golang-database, golang-testing, protobuf, react-best-practices, playwright-cli, systematic-debugging |
+| desktop | база + golang-design-patterns, golang-testing, protobuf, wails, playwright-cli, systematic-debugging |
 | mobile-native | база + golang-testing, protobuf, swiftui-expert-skill, swift-concurrency, jetpack-compose-performance, testing-setup |
 | ai | база + golang-testing, protobuf, ai-sdk, ai-elements, security-and-hardening |
 | custom | база + явно согласованные навыки; технологические исключения фиксируются в docs/agent-policy.md |
@@ -133,7 +133,7 @@ custom меняет технологический состав, но сохра
 | Профиль | Компоненты | Что проверить |
 |---|---|---|
 | go-api | Общая основа, PostgreSQL | API/integration + модульные тесты |
-| web | frontend, ui, e2e | Vite + React + TS; shadcn/Tailwind; production build, typecheck, браузерный smoke с вызовом API |
+| web | frontend, ui, e2e | Vite + React + TS; выбранный UI kit; production build, typecheck, браузерный smoke с вызовом API |
 | ai | web + ai | AI SDK/AI Elements по месту, серверная граница ключей; тест адаптера без секрета, smoke с провайдером при наличии доступа |
 | desktop | frontend, ui, e2e, desktop | Wails v3 + React, bindings, SQLite/PG по архитектуре; native build и smoke приложения на целевой ОС |
 | mobile-native | mobile | Go API и выбранные SwiftUI/Compose клиенты; SDK, сборка и smoke на симуляторе/эмуляторе выбранной платформы |
@@ -177,11 +177,7 @@ Android SDK/Gradle и другими фактически выбранными �
 
 ## Проектная установка навыков UI
 
-Для общего UI-набора (`skills`/`both`) допустима установка прямо из проверенного клона на
-согласованном SHA в оба проектных каталога, без глобального промежуточного шага.
-Глобальные каталоги не сканируются без разрешения и не меняются. Это исключение
-из обычного маршрута «глобальный источник → проект»; правила согласования состава,
-сохранения ресурсов, фиксации ревизий и защиты существующих файлов сохраняются.
+Общие навыки UI, включая shadcn и small-ui, подключайте по идентификатору через глобальную установку. В продукте храните выбранную тему, компоненты и собственные правила.
 
 <a name="скиллы-для-разработки-прототипов"></a>
 
@@ -197,7 +193,7 @@ Android SDK/Gradle и другими фактически выбранными �
 |---|---|---|
 | UI Designer | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `ui-ux-pro-max`; дополнительное исследование/дизайн по необходимости, с разделением ролей с Impeccable |
 | Small UI | [Навык платформы](../../small-ui/SKILL.md) | При выбранной системе Small в режимах skills/both; ревизия совпадает с платформой |
-| UI kit | https://github.com/shadcn-ui/ui | `shadcn`; для React/shadcn, не дублировать навык профиля |
+| UI kit | https://github.com/shadcn-ui/ui | `shadcn`; при использовании shadcn/ui в продукте |
 | UI Reviewer | https://github.com/jakubkrehel/skills | `better-interface` как дополнительный обзор при необходимости; основной дизайн-review — отдельный проход Impeccable; профильные better-* по необходимости, с их зависимостями |
 | Web review | https://github.com/vercel-labs/agent-skills | `web-design-guidelines`; для web/webview |
 | Дизайн и итерации | https://github.com/pbakaus/impeccable | `impeccable`; основа для целевого UI и прототипов, включая планирование, дизайн-систему, critique/audit и полировку |
@@ -208,10 +204,14 @@ Android SDK/Gradle и другими фактически выбранными �
 | Visual QA | https://github.com/vercel-labs/agent-browser | `agent-browser`; браузерный просмотр и проверка, CLI устанавливается отдельно; не заменяет Playwright/axe-core |
 | Desktop | https://github.com/MC-Archived/Desktop-Taste-Skills | Для desktop предложить набор из `skills/` после проверки имён и зависимостей; качество окон, композиции и взаимодействий |
 
-Для web/webview предложить основу, shadcn, web review, motion и visual QA;
+Навык shadcn предложить только для работы с компонентами shadcn/ui, если продукт уже использует их либо пользователь выбрал этот UI kit. Для web/webview рассмотреть основу, web review, motion и visual QA;
 для desktop добавить Desktop Taste, для macOS — Apple review по необходимости.
 Для native mobile заменить web-специфичные навыки соответствующим набором iOS
 или Android. При пересечении рекомендаций приоритет имеют согласованный kit,
 `docs/ui/DESIGN.md` для целевого UI (либо DESIGN.md эксперимента) и правила целевой платформы. Desktop Taste заявляет поддержку Codex:
 копирование переносимых файлов в Claude не доказывает работоспособность plugin-
 команд; проверить ADE и явно указать неподдерживаемые возможности.
+
+## Контейнеры и Kubernetes
+
+Источники Docker, OrbStack, Kubernetes Operations и навыков диагностики перечислены по задачам. См. [справочник эксплуатации](../../../references/container-operations.md).

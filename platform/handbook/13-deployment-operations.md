@@ -142,3 +142,7 @@ volumes:
 ---
 
 Навигация: [← 12. Vercel AI SDK](12-ai-sdk.md) · [Оглавление](README.md) · [14. Навыки ИИ →](14-skills-catalog.md)
+
+## Контейнеры и Kubernetes
+
+Для второго профиля выберите kubectl, Helm или GitOps и опишите проверку выпуска и откат в MANUAL.md продукта. См. [справочник эксплуатации](../references/container-operations.md).
