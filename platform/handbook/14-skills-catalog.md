@@ -97,13 +97,7 @@ next: 15-ade-platform.md
 
 Bootstrap и внешние CLI устанавливаются на машину. При настройке продукта агент
 показывает для согласования таблицу навыков (назначение, источник, версия и пути),
-списки агентов и референсов. Одобренный набор копируется в `.agents/` и `.claude/`
-и отслеживается в Git. Проектные версии имеют приоритет над глобальными.
-
-В оба каталога устанавливаются `skills/`, `agents/` и `references/`, включая
-референсы и шаблоны процесса разработки. Происхождение и ревизии источников
-фиксируются в engineering.yaml продукта. Глобальное обновление не
-меняет копии продукта. Применяйте только навыки, относящиеся к задаче.
+списки агентов и референсов. Общие навыки подключайте из глобальной установки по имени и ревизии в engineering.yaml. В Git продукта храните собственные навыки и настройки.
 
 `AGENTS.md` и `CLAUDE.md` на русском требуют соблюдать процесс
 разработки. `MANUAL.md` описывает настройку, запуск и проверки.
@@ -122,7 +116,7 @@ Bootstrap и внешние CLI устанавливаются на машину
 | Goroutines / Обработчик River | `golang-concurrency` + `golang-testing` | Race detector, timeouts, idempotency/retry tests |
 | `.proto` / Connect RPC | `protobuf` | `buf lint`, `buf breaking`, генерация, контрактные тесты |
 | Wails 3 bridge | `wails` **после v3-адаптации** | Desktop IPC, smoke и platform permissions |
-| React UI / дизайн-система | `shadcn` + `react-best-practices` | Vitest, typecheck, Playwright и visual/a11y checks |
+| React UI / дизайн-система | `react-best-practices`; `shadcn` при использовании shadcn/ui | Vitest, typecheck, Playwright и visual/a11y checks |
 | Data fetching / caching | `tanstack-query-development` | Query/mutation tests и проверка invalidation |
 | Ошибка E2E | `systematic-debugging` + `playwright-cli` | Воспроизводимый тест и trace конкретного commit |
 | AI tools / потоковая передача | `ai-sdk` | Tool schemas, mocks, agent evals и permission tests |
@@ -148,3 +142,7 @@ Bootstrap и внешние CLI устанавливаются на машину
 Навигация: [← 13. Развёртывание](13-deployment-operations.md) · [Оглавление](README.md) · [15. ADE →](15-ade-platform.md)
 
 Для React web/webview доступна [дизайн-система Small на shadcn/ui и Base UI](../references/prototyping-installation.md#опция-small-ui). Выбор хранится в `engineering.yaml → ui.design_system`: `small` включает профиль, `null` или отсутствие поля сохраняет обычную настройку.
+
+## Контейнеры и Kubernetes
+
+Проектный go-container-operations связывает сборку OCI-образа, проверку среды, выпуск и диагностику. См. [справочник эксплуатации](../references/container-operations.md).

@@ -20,18 +20,16 @@ related: ["../README.md"]
 | `skills/go-platform-bootstrap/` | Навык начальной настройки: SKILL.md (профили, установка, инициализация, критерии готовности) + references (опросник, источники навыков, операции агента, примеры AGENTS.md/CLAUDE.md) |
 | [go-product-reverse](skills/go-product-reverse/SKILL.md) | Восстановление графа, архитектуры, контрактов и документации по исходникам продукта |
 | `skills/go-product-modernization/` | Аудит готового Git-продукта, рефакторинг/миграция стека, этапы и завершение перехода; [навык](skills/go-product-modernization/SKILL.md) |
-| `skills/go-project-platform-manager/` | Проектный управляющий навык: порядок установки, выбора и обновления набора через агента |
+| `skills/go-project-platform-manager/` | Глобальный управляющий навык: порядок установки, выбора и обновления набора через агента |
 | `templates/` | Шаблоны init-документов и таблица соответствия артефактов навыкам; состав и границы — [templates/README.md](templates/README.md) |
 | `handbook/` | Руководство — канонический Markdown-источник |
 | `references/` | Инструкции установки: [platform-installation.md](references/platform-installation.md), [skills-installation.md](references/skills-installation.md), [canvas-installation.md](references/canvas-installation.md), [codebase-memory-installation.md](references/codebase-memory-installation.md), [UI](references/prototyping-installation.md), [модели](references/model-harness-configuration.md), [ADE](references/ade-installation.md) |
 | `constitution.md` | Инженерные инварианты проекта |
 
 Глобальные каталоги `~/.agents/skills/` и `~/.claude/skills/` служат источниками.
-Согласованный набор копируется в `.agents/` и `.claude/` продукта, включая агентов
-и референсы. Проектные версии имеют приоритет; их источники и ревизии фиксируются
-в engineering.yaml продукта.
+Общие навыки подключайте из глобальной установки по имени и ревизии в engineering.yaml. В Git продукта храните собственные навыки и настройки.
 
-**Попросите агента:** «Покажи активные навыки этого проекта и предложи обновления, но ничего не устанавливай без моего подтверждения». Агент должен прочитать `AGENTS.md`, затем `.agents/skills/go-project-platform-manager/SKILL.md`.
+**Попросите агента:** «Покажи активные навыки этого проекта и предложи обновления, но ничего не устанавливай без моего подтверждения». Агент должен прочитать `AGENTS.md`, затем `~/.agents/skills/go-project-platform-manager/SKILL.md`.
 
 Ни настройка продукта, ни работа в worktree сами по себе не разрешают установку,
 обновление или сканирование глобальных навыков. Пользователь одобряет глобальные
