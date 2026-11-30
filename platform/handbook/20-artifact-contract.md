@@ -446,4 +446,4 @@ required check. Проверка формата не означает приём
 
 ## Контейнеры и Kubernetes
 
-Необязательный блок deployment в engineering.yaml хранит local_runtime, target и delivery. В старом профиле отсутствие блока означает, что выбор ещё не зафиксирован. Параметры окружений хранятся в MANUAL.md. См. [справочник эксплуатации](../references/container-operations.md).
+Необязательный блок `deployment` в engineering.yaml хранит `local_runtime`, `target`, `delivery` и `kubernetes_access`. Поле `kubernetes_access` фиксирует запланированную работу с кластером независимо от `target`. Допустимые значения — `local`, `remote`, `both` и `none`. Отсутствие поля или `null` означает, что выбор ещё не зафиксирован. Имена context и namespace, версия Radar, URL MCP и результаты проверки хранятся в MANUAL.md. См. [справочник эксплуатации](../references/container-operations.md#radar-для-kubernetes).
