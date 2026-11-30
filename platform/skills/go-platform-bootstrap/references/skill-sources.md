@@ -214,4 +214,4 @@ Android SDK/Gradle и другими фактически выбранными �
 
 ## Контейнеры и Kubernetes
 
-Источники Docker, OrbStack, Kubernetes Operations и навыков диагностики перечислены по задачам. См. [справочник эксплуатации](../../../references/container-operations.md).
+Источники Docker, OrbStack, Kubernetes Operations и навыков диагностики перечислены по задачам в [справочнике эксплуатации](../../../references/container-operations.md). Для Kubernetes проверьте глобальный `k8s-triage` и подключите [Radar с MCP](../../../references/container-operations.md#radar-для-kubernetes) по плану продукта.

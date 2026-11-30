@@ -15,6 +15,7 @@ deployment:
   local_runtime: null # orbstack | docker | none
   target: null # vm-compose | kubernetes | none
   delivery: null # kubectl | helm | gitops для Kubernetes
+  kubernetes_access: null # local | remote | both | none; доступ к кластеру независимо от target
 
 ui:
   mode: "none" # skills | canvas | none | both; legacy prototype -> skills

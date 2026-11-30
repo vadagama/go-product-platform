@@ -146,3 +146,5 @@ volumes:
 ## Контейнеры и Kubernetes
 
 Для второго профиля выберите kubectl, Helm или GitOps и опишите проверку выпуска и откат в MANUAL.md продукта. См. [справочник эксплуатации](../references/container-operations.md).
+
+Для диагностики локального или серверного кластера подключите [Radar и MCP для чтения](../references/container-operations.md#radar-для-kubernetes). На рабочей машине Radar использует kubeconfig выбранного кластера.

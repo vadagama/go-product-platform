@@ -145,4 +145,4 @@ Bootstrap и внешние CLI устанавливаются на машину
 
 ## Контейнеры и Kubernetes
 
-Проектный go-container-operations связывает сборку OCI-образа, проверку среды, выпуск и диагностику. См. [справочник эксплуатации](../references/container-operations.md).
+Проектный `go-container-operations` связывает сборку OCI-образа, проверку среды, выпуск и диагностику. Для диагностики кластера подключайте глобальный `k8s-triage` и используйте [Radar MCP в режиме чтения](../references/container-operations.md#radar-для-kubernetes).
