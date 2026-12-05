@@ -165,4 +165,4 @@ release:
 
 ---
 
-Навигация: [← 10. LOCAL-NATIVE](10-local-native-dev.md) · [Оглавление](README.md) · [12. Vercel AI SDK →](12-ai-sdk.md)
+Навигация: [← 10. LOCAL-NATIVE](10-local-native-dev.md) · [Оглавление](README.md) · [12. Продуктовый ассистент →](12-ai-sdk.md)

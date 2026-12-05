@@ -130,10 +130,15 @@ flowchart TD
   Не предполагать, что шаблон называется react-ts во всех версиях.
 - [Playwright](https://playwright.dev/docs/intro): установить выбранные браузеры,
   webServer/baseURL, smoke с реальным приложением и сохранением trace при ошибке.
-- [AI SDK](https://ai-sdk.dev/docs/getting-started): установить в нужное TS-приложение,
+- Для выбранного компонента включите в план [инструменты разработки по стеку](references/skill-sources.md#assistant-dev-tools) и проверьте их в выбранной ADE.
+
+Для React/Vite и webview Wails используйте [порядок установки и обновления Storybook, подключения агента и проверки stories](../../references/prototyping-installation.md#storybook-agents). Для задач темы и сложных экранов подключайте [tweakcn и ReUI с навыком и MCP](../../references/prototyping-installation.md#react-ui-tools).
+
+- При выборе [TanStack AI](https://tanstack.com/ai/latest) установите SDK в согласованную среду агента или клиентский пакет в React UI. Проверки Temporal и A2UI описаны в главе 12 снимка handbook.
+- При выборе Vercel [AI SDK](https://ai-sdk.dev/docs/getting-started): установить в нужное TS-приложение,
   выбрать провайдера по запросу; серверный ключ только в окружении.
 - Для mobile выбрать только нужную платформу, прочитать официальные SDK instructions
-  и глобальные Swift/Compose навыки. Не устанавливать оба SDK без продуктовой причины.
+  и навыки выбранного клиента (SwiftUI или Compose). Не устанавливать оба SDK без продуктовой причины.
 
 Команды установки должны быть повторяемыми: пропускать уже существующие файлы,
 не сбрасывать БД/код/пользовательскую конфигурацию. Существующий UI и приложения

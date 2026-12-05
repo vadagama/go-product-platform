@@ -53,7 +53,7 @@ next: 02-architecture.md
 | IAM / S3 / Secrets | **Встроенные адаптеры + shared IdP/S3 при наличии** | OpenBao — по требованиям; SOPS+age для малых VM |
 | Локальная разработка | **Нативные Go + Vite + PostgreSQL + worktrees** | Background E2E, Анализ влияния изменений на тесты, прогретые кэши |
 | Production | **Linux VM + Docker Compose** | Kubernetes — второй профиль |
-| ИИ-агенты | **Vercel AI SDK — опциональный TS Agent Service** | Go выполняет бизнес-команды и контролирует права |
+| ИИ-агенты | **Vercel AI SDK или TanStack AI; возможен отдельный Agent Service** | Go выполняет бизнес-команды и контролирует права |
 | Контрольные проверки качества | **Local тесты затронутых компонентов + фоновый Playwright** | Один финальную проверку кандидата + отдельный проверка перед выпуском |
 
 <a name="why-go"></a>
