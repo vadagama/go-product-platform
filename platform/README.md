@@ -15,6 +15,8 @@ related: ["../README.md"]
 в консоли не требуется. Состав набора продукта фиксирует `engineering.yaml`
 в корне продукта.
 
+Дополнительные интеграции продукта — [Supabase Cloud, вход через Telegram и чат-боты](references/supabase-telegram.md).
+
 | Путь | Описание |
 |---|---|
 | `skills/go-platform-bootstrap/` | Навык начальной настройки: SKILL.md (профили, установка, инициализация, критерии готовности) + references (опросник, источники навыков, операции агента, примеры AGENTS.md/CLAUDE.md) |

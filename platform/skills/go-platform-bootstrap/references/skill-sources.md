@@ -149,6 +149,8 @@ custom меняет технологический состав, но сохра
 
 Для React/Vite и webview Wails используйте [порядок установки и обновления Storybook, подключения агента и проверки stories](../../../references/prototyping-installation.md#storybook-agents). Для задач темы и сложных экранов подключайте [tweakcn и ReUI с навыком и MCP](../../../references/prototyping-installation.md#react-ui-tools).
 
+Для выбора навыков Supabase и UX Telegram и проверки интеграций используйте справочник [Supabase Cloud, вход через Telegram и чат-боты](../../../references/supabase-telegram.md).
+
 Дополнения по профилям:
 
 | Профиль | Компоненты | Что проверить |

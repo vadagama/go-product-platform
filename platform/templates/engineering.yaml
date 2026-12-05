@@ -17,6 +17,11 @@ deployment:
   delivery: null # kubectl | helm | gitops для Kubernetes
   kubernetes_access: null # local | remote | both | none; доступ к кластеру независимо от target
 
+integrations:
+  supabase_cloud: [] # database | auth | storage | realtime | edge-functions
+  telegram_login: null # supabase-auth | direct-oidc
+  telegram_bots: [] # записи с уникальным id и delivery: webhook | polling
+
 ui:
   mode: "none" # skills | canvas | none | both; legacy prototype -> skills
   docs_path: "docs/ui"

@@ -141,6 +141,8 @@ volumes:
 
 ---
 
+Размещение Go API совместимо с управляемым PostgreSQL, Auth и Storage. См. [Supabase Cloud, вход через Telegram и чат-боты](../references/supabase-telegram.md).
+
 Навигация: [← 12. Продуктовый ассистент](12-ai-sdk.md) · [Оглавление](README.md) · [14. Навыки ИИ →](14-skills-catalog.md)
 
 ## Контейнеры и Kubernetes

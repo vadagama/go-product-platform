@@ -8,6 +8,8 @@ description: "История изменений платформы: выпуще
 
 ## Не выпущено
 
+- Добавлен выбор Supabase Cloud, входа через Telegram OIDC и отдельных чат-ботов с webhook или polling. Bootstrap и manager учитывают их независимо от размещения Go API.
+
 - Для React UI добавлены выбор редактора темы tweakcn и registry ReUI, подключение ReUI Agent Skill и MCP, а также порядок проверки сложных компонентов через Storybook MCP.
 
 - Для React/Vite и Wails описаны установка и обновление Storybook 11.0.2, официальные навыки, MCP, браузерные тесты и проверки доступности.
