@@ -30,6 +30,8 @@ Manager обслуживает изменения навыков, ADE и мод�
 
 Для React/Vite и webview Wails используйте [порядок установки и обновления Storybook, подключения агента и проверки stories](../../references/prototyping-installation.md#storybook-agents). Для задач темы и сложных экранов подключайте [tweakcn и ReUI с навыком и MCP](../../references/prototyping-installation.md#react-ui-tools).
 
+При подключении или смене интеграции обновите только выбранные поля integrations и повторите соответствующие проверки. См. [Supabase Cloud, вход через Telegram и чат-боты](../../references/supabase-telegram.md).
+
 ## Цикл работы с набором
 
 ```mermaid
