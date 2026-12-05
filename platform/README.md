@@ -63,6 +63,8 @@ Codex, Claude Code, OpenCode, Orca, Zed. Опции и множественны�
 способ запуска. Claude, DeepSeek и GLM доступны через совместимые назначения,
 подтверждённые в выбранной среде.
 
+Для React/Vite и Wails доступен [Storybook 11.0.2 с инструментами разработки агентами](references/prototyping-installation.md#storybook-agents). Для редактирования темы доступен tweakcn, для таблиц, канбан-досок и составных экранов — ReUI с официальным навыком и MCP. [Настройка UI-инструментов](references/prototyping-installation.md#react-ui-tools).
+
 Для целевого UI платформа задаёт версионирование общей дизайн-системы, поиск компонентов в Storybook и блокирующие проверки в CI. [Контракт дизайн-системы](handbook/03-platforms-ui.md#ui-pipeline).
 
 Для React web/webview доступна [дизайн-система Small на shadcn/ui и Base UI](references/prototyping-installation.md#опция-small-ui). Выбор хранится в `engineering.yaml → ui.design_system`: `small` включает профиль, `null` или отсутствие поля сохраняет обычную настройку.

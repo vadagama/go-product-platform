@@ -41,7 +41,8 @@ next: 19-agent-sdd.md
 | Тестирование Go | [Пакет тестирования Go](https://pkg.go.dev/testing) · [Детектор гонок Go](https://go.dev/doc/articles/race_detector) |
 | UI | [shadcn/ui](https://ui.shadcn.com/) · [Base UI](https://base-ui.com/) |
 | Нативные Apple/Android | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) · [Compose](https://developer.android.com/compose) |
-| Среда выполнения ИИ-агентов | [Vercel AI SDK](https://ai-sdk.dev/docs/introduction) |
+| Среда выполнения ИИ-агентов | [Vercel AI SDK](https://ai-sdk.dev/docs/introduction), [TanStack AI](https://tanstack.com/ai/latest) |
+| Durable execution и генеративный UI | [Temporal](https://docs.temporal.io/), [A2UI](https://a2ui.org/) |
 | Методы разработки с ИИ-агентами | [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/) |
 
 <a name="sources-v11"></a>

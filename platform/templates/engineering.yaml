@@ -21,6 +21,8 @@ ui:
   mode: "none" # skills | canvas | none | both; legacy prototype -> skills
   docs_path: "docs/ui"
   design_system: null # small — явный выбор для React web/webview; отсутствие поля также выключает профиль
+  theme_editor: null # tweakcn для темы целевого React UI
+  component_registries: [] # reui для дополнительных компонентов shadcn/ui
   kit: null
   target:
     path: null # фактическое приложение: web/, frontend/ и т.п.
@@ -31,6 +33,17 @@ ui:
     naming: "PROTOTYPE-{number:04d}-{slug}"
     stack: null # единый согласованный стек экспериментов
     items: [] # {id, path, status, target_specs}; path от корня: prototypes/PROTOTYPE-0001-name
+# Выбор для отдельных приложений. Пустой или отсутствующий список допустим в схеме 1.2.
+components: []
+# Пример записи для одного клиента (path относительно корня, уникален):
+# - path: "apps/desktop"
+#   targets: ["macos", "windows", "linux"] # web | macos | windows | linux | ios | android
+#   stack: "wails-go" # либо react-web, swiftui, compose, иной фактический стек
+#   assistant: # поля необязательны; отсутствие означает «не выбран»
+#     sdk: "tanstack-ai" # vercel-ai-sdk | tanstack-ai
+#     execution: "agent-service" # agent-service | backend | desktop-sidecar
+#     durable_engine: "temporal"
+#     ui_protocol: "a2ui"
 ai:
   # Не конфигурация исполняемого диспетчера: агент создаёт адаптеры и проверяет их.
   # Выбранные ADE; настройка только выбранных интеграций, не всех приложений.

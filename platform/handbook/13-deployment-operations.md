@@ -95,7 +95,7 @@ volumes:
 | `minimal` | Go API + PG + обратный прокси; файлы на диске с backup; SOPS secrets | Малые standalone продукты |
 | `enterprise` | Go API + PG + существующие shared IdP/S3/OpenBao/monitoring | Корпоративные внутренние продукты |
 | `offline` | `enterprise` + выбранный sync gateway (Electric/PowerSync) | Доказанная необходимость offline sync |
-| `agent` | `minimal`/`enterprise` + отдельный TS Vercel AI SDK Agent Runtime | AI-функции по запросу |
+| `agent` | `minimal`/`enterprise` + отдельный сервис ассистента с Vercel AI SDK или TanStack AI | AI-функции по запросу |
 | `scaled` | реплики Go API / обработчиков задач + broker/HA DB по результатам нагрузки | Реальные требования HA и независимого ресурса |
 
 Один Docker Compose на одной VM — **не HA**, независимо от количества контейнеров. Резервные копии PostgreSQL, файлов, ключей и проверенный restore остаются обязательными. OpenBao в рабочая среда требуется полноценный bootstrap/unseal и recovery, а не только контейнер.
@@ -141,7 +141,7 @@ volumes:
 
 ---
 
-Навигация: [← 12. Vercel AI SDK](12-ai-sdk.md) · [Оглавление](README.md) · [14. Навыки ИИ →](14-skills-catalog.md)
+Навигация: [← 12. Продуктовый ассистент](12-ai-sdk.md) · [Оглавление](README.md) · [14. Навыки ИИ →](14-skills-catalog.md)
 
 ## Контейнеры и Kubernetes
 

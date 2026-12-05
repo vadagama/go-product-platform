@@ -119,8 +119,15 @@ Bootstrap и внешние CLI устанавливаются на машину
 | React UI / дизайн-система | `react-best-practices`; `shadcn` при использовании shadcn/ui | Vitest, typecheck, Playwright и visual/a11y checks |
 | Data fetching / caching | `tanstack-query-development` | Query/mutation tests и проверка invalidation |
 | Ошибка E2E | `systematic-debugging` + `playwright-cli` | Воспроизводимый тест и trace конкретного commit |
-| AI tools / потоковая передача | `ai-sdk` | Tool schemas, mocks, agent evals и permission tests |
-| iOS / Android | SwiftUI или Compose навык **только своей платформы** | Simulator/emulator + реальные device checks |
+| Vercel AI SDK / потоковая передача | `ai-sdk` | Tool schemas, mocks, agent evals и permission tests |
+| TanStack AI | `tanstack-ai`, инструкции пакета через Intent | Поток ответа и вызов инструмента |
+| Temporal | `temporal-developer` | Replay и повтор Activity |
+| A2UI | `a2ui` | Форма и событие в renderer клиента |
+| SwiftUI / Compose | SwiftUI или Compose навык **только своей платформы** | Simulator/emulator + реальные device checks |
+
+Для настройки ADE, MCP и проверок см. [инструменты разработки по стеку](../skills/go-platform-bootstrap/references/skill-sources.md#assistant-dev-tools).
+
+Для React/Vite и webview Wails используйте [порядок установки и обновления Storybook, подключения агента и проверки stories](../references/prototyping-installation.md#storybook-agents). Для задач темы и сложных экранов подключайте [tweakcn и ReUI с навыком и MCP](../references/prototyping-installation.md#react-ui-tools).
 
 Параллельным агентам не нужно подключать все навыки одновременно. Для конкретной задачи загрузить **один основной** и максимум несколько узких дополнительных; независимый review и проверка результата запускаются отдельно. Это снижает расход контекста, уменьшает конфликты между инструкциями и ускоряет итерации.
 

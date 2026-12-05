@@ -83,9 +83,9 @@ flowchart LR
 |---|---|
 | go-api | [база](../SKILL.md#проектный-набор-агентных-материалов) + golang-design-patterns, golang-database, golang-testing, golang-security, go-architecture-review, protobuf, systematic-debugging |
 | web | база + golang-design-patterns, golang-database, golang-testing, protobuf, react-best-practices, playwright-cli, systematic-debugging |
-| desktop | база + golang-design-patterns, golang-testing, protobuf, wails, playwright-cli, systematic-debugging |
-| mobile-native | база + golang-testing, protobuf, swiftui-expert-skill, swift-concurrency, jetpack-compose-performance, testing-setup |
-| ai | база + golang-testing, protobuf, ai-sdk, ai-elements, security-and-hardening |
+| desktop | база + golang-design-patterns, golang-testing, protobuf, wails, playwright-cli для webview, systematic-debugging |
+| mobile-native | база + golang-testing, protobuf; для SwiftUI — swiftui-expert-skill и swift-concurrency, для Compose — jetpack-compose-performance и testing-setup |
+| ai | база + golang-testing, protobuf, security-and-hardening; ai-sdk для Vercel, ai-elements при выборе соответствующего UI |
 | custom | база + явно согласованные навыки; технологические исключения фиксируются в docs/agent-policy.md |
 
 База каждого профиля — go-platform-bootstrap, go-project-platform-manager,
@@ -128,15 +128,36 @@ custom меняет технологический состав, но сохра
 | database | PostgreSQL + pgx/sqlc и миграции; для offline desktop — SQLite по HLD | Реальная проверка подключения, применение миграций в отдельной dev/test БД и integration-тест |
 | environment | Версии инструментов, env example, команды запуска/остановки, изоляция worktree | Smoke-тест процесса и healthcheck; проверить отдельные порты/БД/logs каждого worktree |
 
+<a name="assistant-dev-tools"></a>
+
+### Инструменты разработки клиентов и ассистента
+
+При init используйте выбранные поля `components` в engineering.yaml, при модернизации — стек текущего этапа. Включайте в план навыки и инструменты для задачи конкретного компонента. Для общих навыков запишите имя из frontmatter, источник, ревизию и назначение в `skills`. Для пакетных инструкций фиксируйте версию зависимости в lock-файле. Проверяйте обнаружение навыка в выбранной ADE из рабочего каталога компонента.
+
+| Когда подключить | Что использует агент | Как проверить в продукте |
+|---|---|---|
+| SDK ассистента TanStack AI | Для выбора пакетов используйте `tanstack-ai`, при переходе с Vercel — `tanstack-ai-migration`. После установки пакетов запустите из TS-проекта `npx @tanstack/intent@<версия> install`, подставив согласованную версию CLI. Проверьте изменения блока `intent-skills` в настройках агента. [TanStack Intent для AI](https://tanstack.com/ai/latest/docs/getting-started/agent-skills) | Откройте из карты `ai-core/SKILL.md` установленного пакета. Для persistence или MCP подключайте инструкции соответствующего пакета. Проверьте поток ответа и вызов инструмента с тестовым провайдером. Обновите карту при смене состава пакетов. |
+| Temporal для выполнения процессов | Для Workflow и Activities подключите `temporal-developer`. Для диагностики — `temporal-ops`, для Temporal Cloud и Serverless Workers — соответственно `temporal-cloud` и `temporal-serverless`. Выбирайте отдельные репозитории навыков или официальный плагин для используемой ADE. [Temporal для агентов](https://docs.temporal.io/with-ai) | Выполните replay на сохранённой тестовой истории, перезапустите worker и проверьте повтор Activity на одном ключе идемпотентности. |
+| Интерфейс A2UI | Выберите потребительский навык `a2ui` из `skills/a2ui` и каталог компонентов версии протокола, принятой в продукте. [Официальный навык A2UI](https://github.com/a2ui-project/a2ui/blob/main/skills/a2ui/SKILL.md) | Передайте тестовое описание формы renderer каждого клиента, отправьте действие и проверьте обработку неизвестного компонента. |
+
+**MCP для разработки.** Для выбранного подключения внесите настройки в конфигурацию используемой ADE. В MANUAL продукта укажите транспорт, адрес или локальную команду, версию CLI и результат пробного запроса.
+
+- Temporal Docs MCP использует HTTP endpoint `https://temporal.mcp.kapa.ai`. Проверьте поиском документации о replay в Go SDK. Для чтения истории тестового Workflow подключите отдельный Temporal MCP к выбранному dev namespace и проверьте поиск по Workflow ID. [Temporal Docs MCP](https://docs.temporal.io/with-ai) · [Temporal MCP для диагностики](https://github.com/temporalio/temporal-mcp)
+- Для работы с репозиториями в TanStack Source доступен `https://source.tanstack.com/mcp`. При разработке на TanStack AI источником API служат инструкции установленных пакетов. Зависимость `@tanstack/ai-mcp` добавляется в приложение, если сам продукт должен обращаться к MCP-инструментам. [TanStack Source](https://source.tanstack.com/) · [MCP в TanStack AI](https://tanstack.com/ai/latest/docs/tools/mcp)
+
+При повторной настройке сравните ревизии и существующие записи ADE, обновите только затронутые назначения и повторите соответствующую проверку. Готовность интеграции указывайте по фактически выполненному запросу или тесту.
+
+Для React/Vite и webview Wails используйте [порядок установки и обновления Storybook, подключения агента и проверки stories](../../../references/prototyping-installation.md#storybook-agents). Для задач темы и сложных экранов подключайте [tweakcn и ReUI с навыком и MCP](../../../references/prototyping-installation.md#react-ui-tools).
+
 Дополнения по профилям:
 
 | Профиль | Компоненты | Что проверить |
 |---|---|---|
 | go-api | Общая основа, PostgreSQL | API/integration + модульные тесты |
-| web | frontend, ui, e2e | Vite + React + TS; выбранный UI kit; production build, typecheck, браузерный smoke с вызовом API |
-| ai | web + ai | AI SDK/AI Elements по месту, серверная граница ключей; тест адаптера без секрета, smoke с провайдером при наличии доступа |
-| desktop | frontend, ui, e2e, desktop | Wails v3 + React, bindings, SQLite/PG по архитектуре; native build и smoke приложения на целевой ОС |
-| mobile-native | mobile | Go API и выбранные SwiftUI/Compose клиенты; SDK, сборка и smoke на симуляторе/эмуляторе выбранной платформы |
+| web | frontend, ui, e2e | React + TS; выбранный UI kit; production build, проверка типов, браузерный smoke с вызовом API |
+| ai | выбранные клиенты + ai | Vercel AI SDK или TanStack AI по выбору, серверная граница ключей; тест адаптера без секрета, smoke с провайдером при наличии доступа |
+| desktop | frontend, ui, e2e, desktop | Wails v3 + React; native build и smoke приложения на целевой ОС |
+| mobile-native | mobile | Go API и выбранные клиенты SwiftUI или Compose; SDK, сборка и smoke на симуляторе/эмуляторе выбранной платформы |
 | custom | Общая основа + нужные дополнительные компоненты | Адаптации и исключения записать в HLD и docs/agent-policy.md, добавить проверки в чек-лист |
 
 Проверки инструментов — минимум; дополните codebase-memory-mcp, sqlc, goose, mise, Swift/Xcode,
