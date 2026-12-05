@@ -1,6 +1,6 @@
 ---
 version: "18.0.0"
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
 # Go Product Platform — разработка с AI-агентами
